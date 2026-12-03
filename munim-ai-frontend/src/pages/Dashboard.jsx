@@ -3,13 +3,18 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { formatDate, formatMoney, labelOf } from '../services/format';
 import StatusBadge from '../components/StatusBadge';
+import VoiceNoteInput from '../components/VoiceNoteInput';
 
 const OWNER_NUMBER = '919876543210';
 const SAMPLES = [
   'Ramesh ko 500 udhaar diya',
   'Sunita se 200 mile',
   'Mohan ko dedh sau diye',
-  'Ramesh Kumar ko 1000 ka saaman',
+  'Gave Mohan 450',
+  'Received 300 from Sunita',
+  'रमेश कुमार को 500 रुपये उधार दिए',
+  'सुनीता से ५०० मिले',
+  'Mohan ko 500 yaani chhe sau diye',
 ];
 const newMessageId = () => `wamid.${Date.now()}`;
 
@@ -203,6 +208,8 @@ export default function Dashboard() {
               </div>
             )}
           </section>
+
+          <VoiceNoteInput sender={sender} onSent={load} />
         </div>
 
         <section className="card">
@@ -219,7 +226,8 @@ export default function Dashboard() {
                   </div>
                   <div className="muted small">
                     {formatDate(m.receivedAt)} · {m.type?.toLowerCase()}
-                    {m.parsed && ` · ${labelOf(m.parsed.intent)} ${formatMoney(m.parsed.amountPaise)}`}
+                    {m.parsed?.amountPaise != null &&
+                      ` · ${labelOf(m.parsed.intent)} ${formatMoney(m.parsed.amountPaise)}`}
                   </div>
                 </div>
                 <StatusBadge status={m.status} />

@@ -113,3 +113,11 @@ td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top;
 .activity-item:last-child { border-bottom: none; }
 .activity-text { font-weight: 500; }
 .sim-result { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.9rem; }
+
+/* ---------- voice note ---------- */
+.voice-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.select-sm { min-width: 0; padding: 7px 10px; }
+.btn-disabled { opacity: 0.55; pointer-events: none; }
+.rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #fff; display: inline-block; animation: rec-blink 1s infinite; }
+@keyframes rec-blink { 50% { opacity: 0.2; } }
+.audio-preview { width: 100%; margin-bottom: 12px; }

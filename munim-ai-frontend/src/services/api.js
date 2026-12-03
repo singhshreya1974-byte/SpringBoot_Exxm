@@ -35,6 +35,27 @@ async function request(path, { method = 'GET', body } = {}) {
   return text ? JSON.parse(text) : null;
 }
 
+// Multipart upload (no JSON Content-Type — the browser sets the boundary)
+async function upload(path, formData) {
+  const headers = {};
+  const token = localStorage.getItem('munim_token');
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  const res = await fetch(`${BASE_URL}${path}`, { method: 'POST', headers, body: formData });
+  if (!res.ok) {
+    let message = `Upload failed (${res.status})`;
+    try {
+      const data = await res.json();
+      message = data.message || data.error || message;
+    } catch {
+      // response had no JSON body
+    }
+    throw new Error(message);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
 // Same shape WhatsApp Cloud API sends, so the backend's fixture adapter and
 // real adapter can share one parser.
 export function buildWhatsAppPayload({ from, text, messageId }) {
@@ -77,6 +98,16 @@ const realApi = {
     request(`/api/confirmations/${id}/resolve`, { method: 'POST', body: { choice } }),
   simulateMessage: (msg) =>
     request('/api/webhooks/whatsapp', { method: 'POST', body: buildWhatsAppPayload(msg) }),
+  // Voice note → backend fixture adapter → Whisper → LLM → ledger
+  simulateAudio: ({ from, messageId, blob, fileName, transcript, language }) => {
+    const form = new FormData();
+    form.append('file', blob, fileName);
+    form.append('from', from);
+    form.append('messageId', messageId);
+    if (language) form.append('language', language);
+    if (transcript) form.append('clientTranscript', transcript); // optional hint, backend may ignore
+    return upload('/api/webhooks/fixture/audio', form);
+  },
 };
 
 export const api = USE_MOCK ? mockApi : realApi;
