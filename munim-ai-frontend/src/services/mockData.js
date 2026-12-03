@@ -3,7 +3,7 @@
 
 import { formatMoney } from './format';
 
-const OWNER_NUMBERS = ['919876543210']; // allowlisted shop owner
+const OWNER_NUMBERS = ['919900000001']; // allowlisted shop owner
 const delay = (ms = 200) => new Promise((resolve) => setTimeout(resolve, ms));
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const nowIso = () => new Date().toISOString();

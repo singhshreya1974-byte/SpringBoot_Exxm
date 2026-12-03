@@ -8,4 +8,14 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    port: 5173,
+    proxy: {
+      // Forward backend calls to Spring Boot so the browser has no CORS issues.
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+  },
 })

@@ -4,12 +4,12 @@ import { api } from '../services/api';
 import { formatDate, formatMoney, labelOf } from '../services/format';
 import StatusBadge from '../components/StatusBadge';
 
-const OWNER_NUMBER = '919876543210';
+const OWNER_NUMBER = '919900000001';
 const SAMPLES = [
-  'Ramesh ko 500 udhaar diya',
-  'Sunita se 200 mile',
-  'Mohan ko dedh sau diye',
-  'Ramesh Kumar ko 1000 ka saaman',
+  'Ramesh Kumar ko 500 udhaar diya',
+  'Ramesh Gupta ko 300 udhar',
+  'Sharma Ji ne 200 jama kiye',
+  'Ramesh ko 500 udhaar',
 ];
 const newMessageId = () => `wamid.${Date.now()}`;
 
